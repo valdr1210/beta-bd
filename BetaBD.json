@@ -5,7 +5,8 @@
     "title": "Шприц",
     "duration_sec": 183.1,
     "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/alexey-vishnya-syringe",
-    "removed": true
+    "removed": true,
+    "cover_url": "https://cdn-images.dzcdn.net/images/cover/bf7cf86f6334b3f36b2b7d2a9233b1cd/0x1900-000000-80-0-0.jpg"
   },
   "dabbackwood|upset": {
     "id": "dabbackwood-upset",
@@ -13,7 +14,8 @@
     "title": "upset",
     "duration_sec": 93.2,
     "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/dabbackwood-upset",
-    "removed": true
+    "removed": true,
+    "cover_url": "https://cdn-images.dzcdn.net/images/cover/55721a2153b9391040956cfc02d48d3c/0x1900-000000-80-0-0.jpg"
   },
   "кровосток|бакланы": {
     "id": "krovostok-baklany",
@@ -23,7 +25,8 @@
     "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/krovostok-baklany",
     "removed": true,
     "album": "Река крови",
-    "track_num": 5
+    "track_num": 5,
+    "cover_url": "https://cdn-images.dzcdn.net/images/cover/ae8c6936013a619745c9378df8768ba0/0x1900-000000-80-0-0.jpg"
   },
   "кровосток|белый ягуар": {
     "id": "krovostok-bely-yaguar",
@@ -33,7 +36,8 @@
     "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/krovostok-bely-yaguar",
     "removed": true,
     "album": "Река крови",
-    "track_num": 8
+    "track_num": 8,
+    "cover_url": "https://cdn-images.dzcdn.net/images/cover/ae8c6936013a619745c9378df8768ba0/0x1900-000000-80-0-0.jpg"
   },
   "кровосток|биография": {
     "id": "krovostok-biografiya",
@@ -43,7 +47,8 @@
     "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/krovostok-biografiya",
     "removed": true,
     "album": "Река крови",
-    "track_num": 3
+    "track_num": 3,
+    "cover_url": "https://cdn-images.dzcdn.net/images/cover/ae8c6936013a619745c9378df8768ba0/0x1900-000000-80-0-0.jpg"
   },
   "кровосток|гидропон дунул": {
     "id": "krovostok-gidropon",
@@ -53,7 +58,8 @@
     "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/krovostok-gidropon",
     "removed": true,
     "album": "Река крови",
-    "track_num": 10
+    "track_num": 10,
+    "cover_url": "https://cdn-images.dzcdn.net/images/cover/ae8c6936013a619745c9378df8768ba0/0x1900-000000-80-0-0.jpg"
   },
   "кровосток|интро": {
     "id": "krovostok-intro",
@@ -63,7 +69,8 @@
     "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/krovostok-intro",
     "removed": true,
     "album": "Река крови",
-    "track_num": 1
+    "track_num": 1,
+    "cover_url": "https://cdn-images.dzcdn.net/images/cover/ae8c6936013a619745c9378df8768ba0/0x1900-000000-80-0-0.jpg"
   },
   "кровосток|лобстер пицца": {
     "id": "krovostok-lobster-pizza",
@@ -73,7 +80,8 @@
     "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/krovostok-lobster-pizza",
     "removed": true,
     "album": "Река крови",
-    "track_num": 4
+    "track_num": 4,
+    "cover_url": "https://cdn-images.dzcdn.net/images/cover/ae8c6936013a619745c9378df8768ba0/0x1900-000000-80-0-0.jpg"
   },
   "кровосток|пурга": {
     "id": "krovostok-purga",
@@ -83,7 +91,8 @@
     "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/krovostok-purga",
     "removed": true,
     "album": "Река крови",
-    "track_num": 9
+    "track_num": 9,
+    "cover_url": "https://cdn-images.dzcdn.net/images/cover/ae8c6936013a619745c9378df8768ba0/0x1900-000000-80-0-0.jpg"
   },
   "кровосток|разговоры о напасах": {
     "id": "krovostok-razgovory-o-napasah",
@@ -93,7 +102,8 @@
     "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/krovostok-razgovory-o-napasah",
     "removed": true,
     "album": "Река крови",
-    "track_num": 2
+    "track_num": 2,
+    "cover_url": "https://cdn-images.dzcdn.net/images/cover/ae8c6936013a619745c9378df8768ba0/0x1900-000000-80-0-0.jpg"
   },
   "кровосток|теряю голову": {
     "id": "krovostok-teryayu-golovu",
@@ -103,7 +113,8 @@
     "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/krovostok-teryayu-golovu",
     "removed": true,
     "album": "Река крови",
-    "track_num": 6
+    "track_num": 6,
+    "cover_url": "https://cdn-images.dzcdn.net/images/cover/ae8c6936013a619745c9378df8768ba0/0x1900-000000-80-0-0.jpg"
   },
   "кровосток|жесть": {
     "id": "krovostok-zhest",
@@ -113,7 +124,8 @@
     "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/krovostok-zhest",
     "removed": true,
     "album": "Река крови",
-    "track_num": 7
+    "track_num": 7,
+    "cover_url": "https://cdn-images.dzcdn.net/images/cover/ae8c6936013a619745c9378df8768ba0/0x1900-000000-80-0-0.jpg"
   },
   "measora|105 5 fm": {
     "id": "measora-105-5-fm",
@@ -143,7 +155,8 @@
     "duration_sec": 196.0,
     "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/measora-hydroponics",
     "removed": true,
-    "album": "DARK ERA"
+    "album": "DARK ERA",
+    "cover_url": "https://cdn-images.dzcdn.net/images/cover/2f3be2f32934184fbf13896143a9f716/0x1900-000000-80-0-0.jpg"
   },
   "measora mynokraxx|джампстайл 3": {
     "id": "measora-jumpstyle-3",
