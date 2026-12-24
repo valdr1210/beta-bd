@@ -95,6 +95,8 @@ def build_index(records: List[dict], tracks_dir: Path, base_url: str) -> Dict[st
             entry["track_num"] = int(rec["track_num"])
         if rec.get("cover_url"):
             entry["cover_url"] = str(rec["cover_url"]).strip()
+        if rec.get("year") is not None:
+            entry["year"] = int(rec["year"])
         index[key] = entry
     return index
 
