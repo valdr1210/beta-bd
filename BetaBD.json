@@ -4,84 +4,116 @@
     "artist": "Алексей Вишня",
     "title": "Шприц",
     "duration_sec": 183.1,
-    "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/alexey-vishnya-syringe"
+    "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/alexey-vishnya-syringe",
+    "removed": true
   },
   "dabbackwood|upset": {
     "id": "dabbackwood-upset",
     "artist": "dabbackwood",
     "title": "upset",
     "duration_sec": 93.2,
-    "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/dabbackwood-upset"
+    "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/dabbackwood-upset",
+    "removed": true
   },
   "кровосток|бакланы": {
     "id": "krovostok-baklany",
     "artist": "Кровосток",
     "title": "Бакланы",
     "duration_sec": 189.8,
-    "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/krovostok-baklany"
+    "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/krovostok-baklany",
+    "removed": true,
+    "album": "Река крови",
+    "track_num": 5
   },
   "кровосток|белый ягуар": {
     "id": "krovostok-bely-yaguar",
     "artist": "Кровосток",
     "title": "Белый ягуар",
     "duration_sec": 208.7,
-    "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/krovostok-bely-yaguar"
+    "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/krovostok-bely-yaguar",
+    "removed": true,
+    "album": "Река крови",
+    "track_num": 8
   },
   "кровосток|биография": {
     "id": "krovostok-biografiya",
     "artist": "Кровосток",
     "title": "Биография",
     "duration_sec": 194.0,
-    "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/krovostok-biografiya"
+    "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/krovostok-biografiya",
+    "removed": true,
+    "album": "Река крови",
+    "track_num": 3
   },
   "кровосток|гидропон дунул": {
     "id": "krovostok-gidropon",
     "artist": "Кровосток",
     "title": "Гидропон (Дунул)",
     "duration_sec": 129.4,
-    "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/krovostok-gidropon"
+    "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/krovostok-gidropon",
+    "removed": true,
+    "album": "Река крови",
+    "track_num": 10
   },
   "кровосток|интро": {
     "id": "krovostok-intro",
     "artist": "Кровосток",
     "title": "Интро",
     "duration_sec": 75.7,
-    "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/krovostok-intro"
+    "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/krovostok-intro",
+    "removed": true,
+    "album": "Река крови",
+    "track_num": 1
   },
   "кровосток|лобстер пицца": {
     "id": "krovostok-lobster-pizza",
     "artist": "Кровосток",
     "title": "Лобстер-пицца",
     "duration_sec": 163.0,
-    "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/krovostok-lobster-pizza"
+    "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/krovostok-lobster-pizza",
+    "removed": true,
+    "album": "Река крови",
+    "track_num": 4
   },
   "кровосток|пурга": {
     "id": "krovostok-purga",
     "artist": "Кровосток",
     "title": "Пурга",
     "duration_sec": 139.4,
-    "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/krovostok-purga"
+    "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/krovostok-purga",
+    "removed": true,
+    "album": "Река крови",
+    "track_num": 9
   },
   "кровосток|разговоры о напасах": {
     "id": "krovostok-razgovory-o-napasah",
     "artist": "Кровосток",
     "title": "Разговоры о напасах",
     "duration_sec": 184.3,
-    "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/krovostok-razgovory-o-napasah"
+    "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/krovostok-razgovory-o-napasah",
+    "removed": true,
+    "album": "Река крови",
+    "track_num": 2
   },
   "кровосток|теряю голову": {
     "id": "krovostok-teryayu-golovu",
     "artist": "Кровосток",
     "title": "Теряю голову",
     "duration_sec": 178.0,
-    "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/krovostok-teryayu-golovu"
+    "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/krovostok-teryayu-golovu",
+    "removed": true,
+    "album": "Река крови",
+    "track_num": 6
   },
   "кровосток|жесть": {
     "id": "krovostok-zhest",
     "artist": "Кровосток",
     "title": "Жесть",
     "duration_sec": 236.6,
-    "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/krovostok-zhest"
+    "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/krovostok-zhest",
+    "removed": true,
+    "album": "Река крови",
+    "track_num": 7
   },
   "measora|105 5 fm": {
     "id": "measora-105-5-fm",
@@ -109,7 +141,9 @@
     "artist": "Measora",
     "title": "HYDROPONICS",
     "duration_sec": 196.0,
-    "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/measora-hydroponics"
+    "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/measora-hydroponics",
+    "removed": true,
+    "album": "DARK ERA"
   },
   "measora mynokraxx|джампстайл 3": {
     "id": "measora-jumpstyle-3",
