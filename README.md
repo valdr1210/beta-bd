@@ -1,6 +1,6 @@
 # beta-bd
 
-Дополнительная база аудиофайлов для **βeta Music** (Desktop и Android), использующая тот же формат ключей `artist|title`, что и `FckCensorData`.
+Дополнительная база аудиофайлов для **βeta Music** (Desktop и Android).
 
 ## Структура
 
