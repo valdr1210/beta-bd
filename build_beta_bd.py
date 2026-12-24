@@ -80,13 +80,20 @@ def build_index(records: List[dict], tracks_dir: Path, base_url: str) -> Dict[st
             if probed is not None:
                 duration_sec = probed
 
-        index[key] = {
+        entry = {
             "id": file_id,
             "artist": artist,
             "title": title,
             "duration_sec": round(float(duration_sec or 0.0), 1),
             "url": f"{base}/{file_id}",
         }
+        if rec.get("removed"):
+            entry["removed"] = True
+        if rec.get("album"):
+            entry["album"] = str(rec["album"]).strip()
+        if rec.get("track_num") is not None:
+            entry["track_num"] = int(rec["track_num"])
+        index[key] = entry
     return index
 
 
