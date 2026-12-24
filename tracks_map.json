@@ -5,7 +5,8 @@
     "artist": "Алексей Вишня",
     "title": "Шприц",
     "duration_sec": 183.1,
-    "removed": true
+    "removed": true,
+    "cover_url": "https://cdn-images.dzcdn.net/images/cover/bf7cf86f6334b3f36b2b7d2a9233b1cd/0x1900-000000-80-0-0.jpg"
   },
   {
     "file": "dabbackwood-upset",
@@ -13,7 +14,8 @@
     "artist": "dabbackwood",
     "title": "upset",
     "duration_sec": 93.2,
-    "removed": true
+    "removed": true,
+    "cover_url": "https://cdn-images.dzcdn.net/images/cover/55721a2153b9391040956cfc02d48d3c/0x1900-000000-80-0-0.jpg"
   },
   {
     "file": "krovostok-baklany",
@@ -23,7 +25,8 @@
     "duration_sec": 189.8,
     "removed": true,
     "album": "Река крови",
-    "track_num": 5
+    "track_num": 5,
+    "cover_url": "https://cdn-images.dzcdn.net/images/cover/ae8c6936013a619745c9378df8768ba0/0x1900-000000-80-0-0.jpg"
   },
   {
     "file": "krovostok-bely-yaguar",
@@ -33,7 +36,8 @@
     "duration_sec": 208.7,
     "removed": true,
     "album": "Река крови",
-    "track_num": 8
+    "track_num": 8,
+    "cover_url": "https://cdn-images.dzcdn.net/images/cover/ae8c6936013a619745c9378df8768ba0/0x1900-000000-80-0-0.jpg"
   },
   {
     "file": "krovostok-biografiya",
@@ -43,7 +47,8 @@
     "duration_sec": 194.0,
     "removed": true,
     "album": "Река крови",
-    "track_num": 3
+    "track_num": 3,
+    "cover_url": "https://cdn-images.dzcdn.net/images/cover/ae8c6936013a619745c9378df8768ba0/0x1900-000000-80-0-0.jpg"
   },
   {
     "file": "krovostok-gidropon",
@@ -53,7 +58,8 @@
     "duration_sec": 129.4,
     "removed": true,
     "album": "Река крови",
-    "track_num": 10
+    "track_num": 10,
+    "cover_url": "https://cdn-images.dzcdn.net/images/cover/ae8c6936013a619745c9378df8768ba0/0x1900-000000-80-0-0.jpg"
   },
   {
     "file": "krovostok-intro",
@@ -63,7 +69,8 @@
     "duration_sec": 75.7,
     "removed": true,
     "album": "Река крови",
-    "track_num": 1
+    "track_num": 1,
+    "cover_url": "https://cdn-images.dzcdn.net/images/cover/ae8c6936013a619745c9378df8768ba0/0x1900-000000-80-0-0.jpg"
   },
   {
     "file": "krovostok-lobster-pizza",
@@ -73,7 +80,8 @@
     "duration_sec": 163.0,
     "removed": true,
     "album": "Река крови",
-    "track_num": 4
+    "track_num": 4,
+    "cover_url": "https://cdn-images.dzcdn.net/images/cover/ae8c6936013a619745c9378df8768ba0/0x1900-000000-80-0-0.jpg"
   },
   {
     "file": "krovostok-purga",
@@ -83,7 +91,8 @@
     "duration_sec": 139.4,
     "removed": true,
     "album": "Река крови",
-    "track_num": 9
+    "track_num": 9,
+    "cover_url": "https://cdn-images.dzcdn.net/images/cover/ae8c6936013a619745c9378df8768ba0/0x1900-000000-80-0-0.jpg"
   },
   {
     "file": "krovostok-razgovory-o-napasah",
@@ -93,7 +102,8 @@
     "duration_sec": 184.3,
     "removed": true,
     "album": "Река крови",
-    "track_num": 2
+    "track_num": 2,
+    "cover_url": "https://cdn-images.dzcdn.net/images/cover/ae8c6936013a619745c9378df8768ba0/0x1900-000000-80-0-0.jpg"
   },
   {
     "file": "krovostok-teryayu-golovu",
@@ -103,7 +113,8 @@
     "duration_sec": 178.0,
     "removed": true,
     "album": "Река крови",
-    "track_num": 6
+    "track_num": 6,
+    "cover_url": "https://cdn-images.dzcdn.net/images/cover/ae8c6936013a619745c9378df8768ba0/0x1900-000000-80-0-0.jpg"
   },
   {
     "file": "krovostok-zhest",
@@ -113,7 +124,8 @@
     "duration_sec": 236.6,
     "removed": true,
     "album": "Река крови",
-    "track_num": 7
+    "track_num": 7,
+    "cover_url": "https://cdn-images.dzcdn.net/images/cover/ae8c6936013a619745c9378df8768ba0/0x1900-000000-80-0-0.jpg"
   },
   {
     "file": "measora-105-5-fm",
@@ -143,7 +155,8 @@
     "title": "HYDROPONICS",
     "duration_sec": 196.0,
     "removed": true,
-    "album": "DARK ERA"
+    "album": "DARK ERA",
+    "cover_url": "https://cdn-images.dzcdn.net/images/cover/2f3be2f32934184fbf13896143a9f716/0x1900-000000-80-0-0.jpg"
   },
   {
     "file": "measora-jumpstyle-3",
