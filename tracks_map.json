@@ -4,84 +4,116 @@
     "old_file": "алексей вишня - шприц.mp3",
     "artist": "Алексей Вишня",
     "title": "Шприц",
-    "duration_sec": 183.1
+    "duration_sec": 183.1,
+    "removed": true
   },
   {
     "file": "dabbackwood-upset",
     "old_file": "dabbackwood - upset.mp3",
     "artist": "dabbackwood",
     "title": "upset",
-    "duration_sec": 93.2
+    "duration_sec": 93.2,
+    "removed": true
   },
   {
     "file": "krovostok-baklany",
     "old_file": "Кровосток - Бакланы.mp3",
     "artist": "Кровосток",
     "title": "Бакланы",
-    "duration_sec": 189.8
+    "duration_sec": 189.8,
+    "removed": true,
+    "album": "Река крови",
+    "track_num": 5
   },
   {
     "file": "krovostok-bely-yaguar",
     "old_file": "Кровосток - Белый ягуар.mp3",
     "artist": "Кровосток",
     "title": "Белый ягуар",
-    "duration_sec": 208.7
+    "duration_sec": 208.7,
+    "removed": true,
+    "album": "Река крови",
+    "track_num": 8
   },
   {
     "file": "krovostok-biografiya",
     "old_file": "Кровосток - Биография.mp3",
     "artist": "Кровосток",
     "title": "Биография",
-    "duration_sec": 194.0
+    "duration_sec": 194.0,
+    "removed": true,
+    "album": "Река крови",
+    "track_num": 3
   },
   {
     "file": "krovostok-gidropon",
     "old_file": "Кровосток - Гидропон (Дунул).mp3",
     "artist": "Кровосток",
     "title": "Гидропон (Дунул)",
-    "duration_sec": 129.4
+    "duration_sec": 129.4,
+    "removed": true,
+    "album": "Река крови",
+    "track_num": 10
   },
   {
     "file": "krovostok-intro",
     "old_file": "Кровосток - Интро.mp3",
     "artist": "Кровосток",
     "title": "Интро",
-    "duration_sec": 75.7
+    "duration_sec": 75.7,
+    "removed": true,
+    "album": "Река крови",
+    "track_num": 1
   },
   {
     "file": "krovostok-lobster-pizza",
     "old_file": "Кровосток - Лобстер-пицца.mp3",
     "artist": "Кровосток",
     "title": "Лобстер-пицца",
-    "duration_sec": 163.0
+    "duration_sec": 163.0,
+    "removed": true,
+    "album": "Река крови",
+    "track_num": 4
   },
   {
     "file": "krovostok-purga",
     "old_file": "Кровосток - Пурга.mp3",
     "artist": "Кровосток",
     "title": "Пурга",
-    "duration_sec": 139.4
+    "duration_sec": 139.4,
+    "removed": true,
+    "album": "Река крови",
+    "track_num": 9
   },
   {
     "file": "krovostok-razgovory-o-napasah",
     "old_file": "Кровосток - Разговоры о напасах.mp3",
     "artist": "Кровосток",
     "title": "Разговоры о напасах",
-    "duration_sec": 184.3
+    "duration_sec": 184.3,
+    "removed": true,
+    "album": "Река крови",
+    "track_num": 2
   },
   {
     "file": "krovostok-teryayu-golovu",
     "old_file": "Кровосток - Теряю голову.mp3",
     "artist": "Кровосток",
     "title": "Теряю голову",
-    "duration_sec": 178.0
+    "duration_sec": 178.0,
+    "removed": true,
+    "album": "Река крови",
+    "track_num": 6
   },
   {
     "file": "krovostok-zhest",
     "old_file": "Кровосток - Жесть.mp3",
     "artist": "Кровосток",
     "title": "Жесть",
-    "duration_sec": 236.6
+    "duration_sec": 236.6,
+    "removed": true,
+    "album": "Река крови",
+    "track_num": 7
   },
   {
     "file": "measora-105-5-fm",
@@ -109,7 +141,9 @@
     "old_file": "Measora - HYDROPONICS.mp3",
     "artist": "Measora",
     "title": "HYDROPONICS",
-    "duration_sec": 196.0
+    "duration_sec": 196.0,
+    "removed": true,
+    "album": "DARK ERA"
   },
   {
     "file": "measora-jumpstyle-3",
