@@ -93,6 +93,8 @@ def build_index(records: List[dict], tracks_dir: Path, base_url: str) -> Dict[st
             entry["album"] = str(rec["album"]).strip()
         if rec.get("track_num") is not None:
             entry["track_num"] = int(rec["track_num"])
+        if rec.get("cover_url"):
+            entry["cover_url"] = str(rec["cover_url"]).strip()
         index[key] = entry
     return index
 
