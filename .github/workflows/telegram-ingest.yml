@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "*/10 * * * *"
   workflow_dispatch:
+    inputs:
+      tg_update_b64:
+        description: "Base64-encoded Telegram update JSON from webhook"
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -41,6 +46,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          TG_UPDATE_B64: ${{ inputs.tg_update_b64 }}
         run: python .github/scripts/telegram_ingest.py
 
       - name: Commit and push updated Beta-DB
