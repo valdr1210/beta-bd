@@ -139,6 +139,23 @@ def compare_text(user_value: str, actual_candidates: list[str]) -> tuple[str, fl
     return ("mismatch", best_score, best_match)
 
 
+def sanitize_md(value: str) -> str:
+    """Prevent Markdown formatting breaks / mention injection in bot comments."""
+    cleaned = re.sub(r"[\r\n]+", " ", str(value or "")).strip()
+    return cleaned.replace("`", "'").replace("@", "@\u200b")
+
+
+ALLOWED_THUMB_HOSTS = {"i.ytimg.com", "i9.ytimg.com", "img.youtube.com", "yt3.ggpht.com"}
+MAX_THUMB_BYTES = 5 * 1024 * 1024
+
+
+def safe_error_label(exc: Exception) -> str:
+    resp = getattr(exc, "response", None)
+    if resp is not None and getattr(resp, "status_code", None):
+        return f"HTTP {resp.status_code}"
+    return type(exc).__name__
+
+
 def is_single_input(value: str) -> bool:
     return normalize(value) in {"сингл", "single", "сингл single", "s"}
 
@@ -244,7 +261,7 @@ def fetch_youtube_data_api(video_id: str, api_key: str) -> dict[str, Any]:
             "embeddable": status.get("embeddable"),
         }
     except Exception as exc:
-        return {"used": True, "error": str(exc), "found": False}
+        return {"used": True, "error": safe_error_label(exc), "found": False}
 
 
 def fetch_ytmusic_metadata(video_id: str) -> dict[str, Any]:
@@ -519,16 +536,16 @@ def format_github_comment(form: dict[str, str], report: dict[str, Any]) -> str:
     if not video_id:
         lines.append("- ❌ Не удалось распознать ссылку YouTube / YouTube Music. Проверьте, что ссылка имеет вид `https://music.youtube.com/watch?v=...` или `https://youtu.be/...`.")
     else:
-        lines.append(f"- {'✅' if report['exists'] else '❌'} **Трек найден:** `{video_id}`")
-        lines.append(f"- {status_icon(report['title_status'])} **Название:** `{report['title_match'] or '—'}`")
+        lines.append(f"- {'✅' if report['exists'] else '❌'} **Трек найден:** `{sanitize_md(video_id)}`")
+        lines.append(f"- {status_icon(report['title_status'])} **Название:** `{sanitize_md(report['title_match'] or '—')}`")
         artists_str = ", ".join(report.get("all_artists") or []) or report["artist_match"] or "—"
-        lines.append(f"- {status_icon(report['artist_status'])} **Автор:** `{artists_str}`")
-        lines.append(f"- {status_icon(report['release_status'])} **Альбом / Сингл / EP:** {report['release_note']}")
+        lines.append(f"- {status_icon(report['artist_status'])} **Автор:** `{sanitize_md(artists_str)}`")
+        lines.append(f"- {status_icon(report['release_status'])} **Альбом / Сингл / EP:** {sanitize_md(report['release_note'])}")
         if report["duration_sec"] is not None:
             lines.append(f"- ⏱ **Длительность:** `{format_duration(report['duration_sec'])}`")
 
     if report["duplicate"]:
-        lines.append(f"- ⚠️ **Дубликат:** этот трек уже присутствует в `BetaBD.json` (`{report['duplicate']}`).")
+        lines.append(f"- ⚠️ **Дубликат:** этот трек уже присутствует в `BetaBD.json` (`{sanitize_md(report['duplicate'])}`).")
 
     lines.append("")
     lines.append("_Заявка отправлена на ручную проверку на цензуру._")
@@ -536,13 +553,27 @@ def format_github_comment(form: dict[str, str], report: dict[str, Any]) -> str:
 
 
 def crop_cover_square(photo_url: str) -> bytes | None:
-    """Download a thumbnail and center-crop it to a 1:1 square JPEG."""
+    """Download a thumbnail from an allowed YouTube host and center-crop it to 1:1 JPEG."""
     try:
         from PIL import Image
 
-        resp = requests.get(photo_url, timeout=15)
+        parsed = urlparse(photo_url.strip())
+        if parsed.scheme != "https" or (parsed.hostname or "").lower() not in ALLOWED_THUMB_HOSTS:
+            return None
+
+        resp = requests.get(photo_url, timeout=15, stream=True)
         resp.raise_for_status()
-        img = Image.open(io.BytesIO(resp.content)).convert("RGB")
+        chunks: list[bytes] = []
+        total = 0
+        for chunk in resp.iter_content(chunk_size=65536):
+            if not chunk:
+                continue
+            total += len(chunk)
+            if total > MAX_THUMB_BYTES:
+                return None
+            chunks.append(chunk)
+
+        img = Image.open(io.BytesIO(b"".join(chunks))).convert("RGB")
         w, h = img.size
         if w != h:
             side = min(w, h)
@@ -553,7 +584,7 @@ def crop_cover_square(photo_url: str) -> bytes | None:
         img.save(buf, format="JPEG", quality=90)
         return buf.getvalue()
     except Exception as exc:
-        print(f"WARNING: Failed to crop cover image: {exc}", file=sys.stderr)
+        print(f"WARNING: Failed to crop cover image: {safe_error_label(exc)}", file=sys.stderr)
         return None
 
 
