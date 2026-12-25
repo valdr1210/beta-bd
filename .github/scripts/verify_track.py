@@ -217,6 +217,13 @@ def fetch_youtube_data_api(video_id: str, api_key: str) -> dict[str, Any]:
         artist_guess = re.sub(r"\s*-\s*Topic$", "", channel_title, flags=re.IGNORECASE).strip()
         description = snippet.get("description") or ""
         topic = parse_topic_description(description)
+        thumbs = snippet.get("thumbnails") or {}
+        thumb_url = None
+        for size in ("maxres", "standard", "high", "medium", "default"):
+            t = thumbs.get(size)
+            if isinstance(t, dict) and t.get("url"):
+                thumb_url = t["url"]
+                break
 
         return {
             "used": True,
@@ -229,6 +236,7 @@ def fetch_youtube_data_api(video_id: str, api_key: str) -> dict[str, Any]:
             "album_name": topic["album_name"],
             "release_date": topic["release_date"],
             "is_topic_desc": topic["is_topic_desc"],
+            "thumbnail_url": thumb_url,
             "duration_sec": parse_iso_duration(content.get("duration")),
             "published_at": (snippet.get("publishedAt") or "")[:10],
             "privacy_status": status.get("privacyStatus", ""),
@@ -447,9 +455,14 @@ def build_report(
         label = "track-needs-check"
         overall = "Есть расхождения — нужна проверка"
 
+    thumb_url = yt_data.get("thumbnail_url")
+    if not thumb_url and video_id:
+        thumb_url = f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg"
+
     return {
         "exists": exists,
         "video_id": video_id,
+        "thumbnail_url": thumb_url,
         "playability": playability,
         "title_status": title_status,
         "title_score": title_score,
@@ -475,69 +488,19 @@ def build_report(
 
 def format_telegram_html(issue: dict[str, Any], form: dict[str, str], report: dict[str, Any]) -> str:
     esc = html.escape
-    issue_num = issue.get("number", "?")
-    issue_user = (issue.get("user") or {}).get("login", "unknown")
-    issue_url = issue.get("html_url", "")
-    video_id = report["video_id"]
+    title = report.get("title_match") or form["title"] or "—"
+    artists_str = ", ".join(report.get("all_artists") or []) or report.get("artist_match") or form["artist"] or "—"
+    release = report.get("album_name") or form["release"] or "—"
+    duration = format_duration(report.get("duration_sec"))
 
-    lines = [
-        f"🎵 <b>Новая заявка на трек #{issue_num}</b>",
-        f"От: <code>@{esc(issue_user)}</code>",
-        f"Статус: <b>{esc(report['overall'])}</b>",
-        "",
-        "<b>Из формы:</b>",
-        f"• Трек: <b>{esc(form['title'] or '—')}</b>",
-        f"• Автор: <b>{esc(form['artist'] or '—')}</b>",
-        f"• Альбом/EP/Сингл: <b>{esc(form['release'] or '—')}</b>",
-        f"• Ссылка: {esc(form['url'] or '—')}",
-        "",
-        "<b>Проверка метаданных:</b>",
-    ]
-
-    if not video_id:
-        lines.append("❌ Не удалось извлечь YouTube video ID из ссылки")
-    else:
-        exists_icon = "✅" if report["exists"] else "❌"
-        play_note = f" ({report['playability']})" if report.get("playability") else ""
-        lines.append(f"{exists_icon} Трек существует: <code>{esc(video_id)}</code>{esc(play_note)}")
-
-        yt_api_status = "использован" if report["yt_data"].get("used") else "нет YOUTUBE_API_KEY"
-        if report["yt_data"].get("error"):
-            yt_api_status = f"ошибка: {report['yt_data']['error'][:80]}"
-        lines.append(f"• YouTube Data API v3: {esc(yt_api_status)}")
-
-        if report["ytm"].get("error") and not report["album_name"]:
-            lines.append("• YT Music API: ⚠️ недоступен с IP раннера")
-
-        lines.append(
-            f"{status_icon(report['title_status'])} Название: "
-            f"{esc(report['title_match'] or '—')} "
-            f"({int(report['title_score'] * 100)}%)"
-        )
-        artists_str = ", ".join(report.get("all_artists") or []) or report["artist_match"] or "—"
-        lines.append(
-            f"{status_icon(report['artist_status'])} Автор: "
-            f"{esc(artists_str)} "
-            f"({int(report['artist_score'] * 100)}%)"
-        )
-        lines.append(
-            f"{status_icon(report['release_status'])} Релиз: {esc(report['release_note'])}"
-        )
-
-        if report["duration_sec"] is not None:
-            lines.append(f"• Длительность: <code>{format_duration(report['duration_sec'])}</code>")
-        if report["year"]:
-            lines.append(f"• Год: <code>{esc(str(report['year']))}</code>")
-        if report["is_explicit"] is not None:
-            lines.append(f"• Explicit (18+): {'🔞 Да' if report['is_explicit'] else 'Нет'}")
-
-    if report["duplicate"]:
-        lines.append(f"\n⚠️ <b>Уже есть в BetaBD.json:</b> {esc(report['duplicate'])}")
-
-    if issue_url:
-        lines.append(f'\n<a href="{esc(issue_url)}">Открыть Issue #{issue_num}</a>')
-
-    return "\n".join(lines)
+    return "\n".join(
+        [
+            f"<b>Трек:</b> {esc(title)}",
+            f"<b>Автор:</b> {esc(artists_str)}",
+            f"<b>Альбом / Сингл / EP:</b> {esc(release)}",
+            f"<b>Длительность:</b> {esc(duration)}",
+        ]
+    )
 
 
 def format_github_comment(form: dict[str, str], report: dict[str, Any]) -> str:
@@ -568,7 +531,14 @@ def format_github_comment(form: dict[str, str], report: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def send_telegram(token: str, chat_id: str, text: str, issue_url: str, video_id: str | None) -> bool:
+def send_telegram(
+    token: str,
+    chat_id: str,
+    text: str,
+    issue_url: str,
+    video_id: str | None,
+    photo_url: str | None = None,
+) -> bool:
     if not token or not chat_id:
         print("WARNING: TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is not set; skipping Telegram notification.")
         return False
@@ -579,14 +549,35 @@ def send_telegram(token: str, chat_id: str, text: str, issue_url: str, video_id:
     if video_id:
         buttons.append({"text": "▶️ YouTube Music", "url": f"https://music.youtube.com/watch?v={video_id}"})
 
+    reply_markup = {"inline_keyboard": [buttons]} if buttons else None
+
+    if photo_url:
+        photo_payload: dict[str, Any] = {
+            "chat_id": chat_id,
+            "photo": photo_url,
+            "caption": text,
+            "parse_mode": "HTML",
+        }
+        if reply_markup:
+            photo_payload["reply_markup"] = reply_markup
+        r_photo = requests.post(
+            f"https://api.telegram.org/bot{token}/sendPhoto",
+            json=photo_payload,
+            timeout=15,
+        )
+        if r_photo.ok:
+            print("Telegram photo notification sent successfully.")
+            return True
+        print(f"WARNING: sendPhoto failed ({r_photo.status_code}): {r_photo.text}; falling back to sendMessage.", file=sys.stderr)
+
     payload: dict[str, Any] = {
         "chat_id": chat_id,
         "text": text,
         "parse_mode": "HTML",
         "disable_web_page_preview": True,
     }
-    if buttons:
-        payload["reply_markup"] = {"inline_keyboard": [buttons]}
+    if reply_markup:
+        payload["reply_markup"] = reply_markup
 
     resp = requests.post(
         f"https://api.telegram.org/bot{token}/sendMessage",
@@ -684,6 +675,7 @@ def main() -> int:
         text=tg_text,
         issue_url=issue.get("html_url", ""),
         video_id=video_id,
+        photo_url=report.get("thumbnail_url"),
     )
     post_github_update(
         token=os.environ.get("GITHUB_TOKEN", "").strip(),
