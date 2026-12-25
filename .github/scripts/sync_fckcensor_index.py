@@ -59,17 +59,46 @@ def fetch_source_list(url: str) -> Dict[str, str]:
     return cleaned
 
 
-def load_existing_index(path: Path) -> Tuple[Dict[str, dict], Set[str]]:
+def load_existing_index(path: Path) -> Tuple[Dict[str, dict], Set[str], Set[str]]:
     if not path.exists():
-        return {}, set()
+        return {}, set(), set()
     data = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
-        return {}, set()
+        return {}, set(), set()
+    deduped: Dict[str, dict] = {}
     seen_ids: Set[str] = set()
+    seen_norm_keys: Set[str] = set()
+    for key, entry in data.items():
+        if not isinstance(entry, dict):
+            continue
+        tid = str(entry.get("yandex_id", "")).strip()
+        norm_key = make_key(entry.get("artist", ""), entry.get("title", ""))
+        if tid and tid in seen_ids:
+            continue
+        if norm_key and norm_key != "|" and norm_key in seen_norm_keys:
+            continue
+        deduped[key] = entry
+        if tid:
+            seen_ids.add(tid)
+        if norm_key and norm_key != "|":
+            seen_norm_keys.add(norm_key)
+    return deduped, seen_ids, seen_norm_keys
+
+
+def load_betabd_keys(path: Path) -> Set[str]:
+    if not path.exists():
+        return set()
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return set()
+    if not isinstance(data, dict):
+        return set()
+    keys: Set[str] = set()
     for entry in data.values():
-        if isinstance(entry, dict) and entry.get("yandex_id"):
-            seen_ids.add(str(entry["yandex_id"]).strip())
-    return data, seen_ids
+        if isinstance(entry, dict) and entry.get("artist") and entry.get("title"):
+            keys.add(make_key(entry["artist"], entry["title"]))
+    return keys
 
 
 def resolve_new_tracks(new_ids_map: Dict[str, str]) -> Tuple[Dict[str, dict], List[str]]:
@@ -132,7 +161,8 @@ def notify_telegram(text: str) -> None:
 
 def main() -> int:
     source_map = fetch_source_list(LIST_URL)
-    index, seen_ids = load_existing_index(INDEX_PATH)
+    index, seen_ids, seen_norm_keys = load_existing_index(INDEX_PATH)
+    betabd_keys = load_betabd_keys(ROOT / "BetaBD.json")
 
     # Update URLs for already known IDs if changed upstream
     url_updates = 0
@@ -148,13 +178,21 @@ def main() -> int:
     print(f"Upstream IDs: {len(source_map)}, already indexed: {len(seen_ids)}, new: {len(new_ids_map)}")
 
     added = 0
+    overlap_with_betabd: List[str] = []
     unresolved: List[str] = []
     if new_ids_map:
         resolved, unresolved = resolve_new_tracks(new_ids_map)
         for key, entry in resolved.items():
-            if key not in index:
-                index[key] = entry
-                added += 1
+            norm_key = make_key(entry.get("artist", ""), entry.get("title", ""))
+            tid = str(entry.get("yandex_id", "")).strip()
+            if tid in seen_ids or norm_key in seen_norm_keys or key in index:
+                continue
+            index[key] = entry
+            seen_ids.add(tid)
+            seen_norm_keys.add(norm_key)
+            added += 1
+            if norm_key in betabd_keys:
+                overlap_with_betabd.append(f"{entry['artist']} — {entry['title']}")
 
     if added > 0 or url_updates > 0:
         INDEX_PATH.write_text(
@@ -165,11 +203,14 @@ def main() -> int:
         if unresolved:
             print(f"Unresolved IDs ({len(unresolved)}): {', '.join(unresolved[:20])}")
         if added > 0:
-            notify_telegram(
+            msg = (
                 f"📦 <b>index.json обновлён</b>\n"
                 f"Новых треков: <b>+{added}</b>\n"
                 f"Всего в индексе: <b>{len(index)}</b>"
             )
+            if overlap_with_betabd:
+                msg += f"\n\nℹ️ Уже были в Beta-DB ({len(overlap_with_betabd)}): " + ", ".join(overlap_with_betabd[:5])
+            notify_telegram(msg)
     else:
         print("No changes to index.json.")
 
