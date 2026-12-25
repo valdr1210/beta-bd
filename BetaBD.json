@@ -269,5 +269,13 @@
     "duration_sec": 146.3,
     "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/krohi-pryachut-nozhi-kisy",
     "album": "скачи, кроха!"
+  },
+  "фрэнк зимойбезшапки|саня и лёха": {
+    "id": "frenk-zimoybezshapki-sanya-i-leha",
+    "artist": "ФРЭНК, ЗимойБезШапки",
+    "title": "Саня и Лёха",
+    "duration_sec": 171.5,
+    "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/frenk-zimoybezshapki-sanya-i-leha",
+    "album": "Саня и Лёха"
   }
 }
