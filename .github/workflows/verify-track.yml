@@ -8,11 +8,17 @@ permissions:
   contents: read
   issues: write
 
+concurrency:
+  group: verify-issue-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
 jobs:
   verify-and-notify:
     if: >-
-      contains(github.event.issue.labels.*.name, 'track-request') ||
-      contains(github.event.issue.body, '### Название трека')
+      (contains(github.event.issue.labels.*.name, 'track-request') ||
+      contains(github.event.issue.body, '### Название трека')) &&
+      (github.event.action == 'opened' ||
+      github.event.sender.login == github.repository_owner)
     runs-on: ubuntu-latest
     timeout-minutes: 5
 
