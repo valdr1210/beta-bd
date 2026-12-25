@@ -5,7 +5,7 @@
 <p>База замен зацензуренных треков для <strong>βeta Music</strong> (Desktop и Android).</p>
 
 <p>
-  <a href="https://github.com/valdr1210/beta-bd/issues/new">
+  <a href="https://github.com/valdr1210/beta-bd/issues/new?template=track-request.yml">
     <img src="https://img.shields.io/badge/Предложить_трек-6750A4?style=for-the-badge&logo=github&logoColor=white" alt="Предложить трек">
   </a>
   <a href="https://github.com/valdr1210/beta-bd/blob/main/BetaBD.json">
@@ -35,7 +35,7 @@
 
 ## Предложить трек
 
-1. Откройте [новую заявку](https://github.com/valdr1210/beta-bd/issues/new) — форма **«Добавить трек»** откроется сразу.
+1. Откройте [новую заявку](https://github.com/valdr1210/beta-bd/issues/new?template=track-request.yml) — форма **«Добавить трек»** откроется сразу.
 2. Заполните 4 поля:
    - название трека;
    - автор;
