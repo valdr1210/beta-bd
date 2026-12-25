@@ -14,6 +14,7 @@ Workflow (zero server, runs on GitHub Actions cron + workflow_dispatch):
 
 from __future__ import annotations
 
+import base64
 import html
 import io
 import json
@@ -414,15 +415,35 @@ def main() -> int:
         print("ERROR: TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is missing.", file=sys.stderr)
         return 1
 
-    offset = load_offset()
-    r = requests.get(
-        f"https://api.telegram.org/bot{token}/getUpdates",
-        params={"offset": offset, "timeout": 0, "allowed_updates": json.dumps(["message"])},
-        timeout=20,
-    )
-    r.raise_for_status()
-    updates = (r.json() or {}).get("result") or []
-    print(f"Fetched {len(updates)} update(s) from offset {offset}.")
+    webhook_b64 = os.environ.get("TG_UPDATE_B64", "").strip()
+    using_webhook = bool(webhook_b64)
+    offset = 0
+
+    if using_webhook:
+        try:
+            decoded = base64.b64decode(webhook_b64).decode("utf-8")
+            single_upd = json.loads(decoded)
+            if not isinstance(single_upd, dict):
+                print("ERROR: Decoded webhook update is not a JSON object.", file=sys.stderr)
+                return 1
+            updates = [single_upd]
+            print("Processing 1 update from instant webhook.")
+        except Exception as exc:
+            print(f"ERROR: Failed to decode TG_UPDATE_B64: {type(exc).__name__}", file=sys.stderr)
+            return 1
+    else:
+        offset = load_offset()
+        r = requests.get(
+            f"https://api.telegram.org/bot{token}/getUpdates",
+            params={"offset": offset, "timeout": 0, "allowed_updates": json.dumps(["message"])},
+            timeout=20,
+        )
+        if r.status_code == 409:
+            print("Webhook is active on Telegram; skipping getUpdates polling.")
+            return 0
+        r.raise_for_status()
+        updates = (r.json() or {}).get("result") or []
+        print(f"Fetched {len(updates)} update(s) from offset {offset}.")
 
     if not updates:
         return 0
@@ -631,7 +652,8 @@ def main() -> int:
                 video_id=video_id,
             )
 
-    save_offset(max_update_id + 1)
+    if not using_webhook:
+        save_offset(max_update_id + 1)
 
     if added_any:
         TRACKS_MAP_PATH.write_text(
