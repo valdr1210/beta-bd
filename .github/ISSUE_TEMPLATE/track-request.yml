@@ -1,0 +1,45 @@
+name: "Добавить трек"
+description: "Предложить трек для проверки метаданных и добавления в базу beta-bd"
+title: "[Трек]: "
+labels: ["track-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Заполните все поля ниже. После создания Issue метаданные автоматически проверятся через YouTube Data API / YouTube Music и заявка уйдёт на модерацию.
+
+  - type: input
+    id: title
+    attributes:
+      label: Название трека
+      description: Точное название трека (как в YouTube Music)
+      placeholder: например, Метро
+    validations:
+      required: true
+
+  - type: input
+    id: artist
+    attributes:
+      label: Автор
+      description: Имя исполнителя (основной автор или через запятую)
+      placeholder: например, measora
+    validations:
+      required: true
+
+  - type: input
+    id: release
+    attributes:
+      label: Альбом / Сингл / EP
+      description: Напишите название альбома или EP. Если это сингл — просто напишите «Сингл»
+      placeholder: например, DARK ERA или Сингл
+    validations:
+      required: true
+
+  - type: input
+    id: url
+    attributes:
+      label: Ссылка на трек
+      description: Ссылка на трек в YouTube Music или YouTube
+      placeholder: https://music.youtube.com/watch?v=...
+    validations:
+      required: true
