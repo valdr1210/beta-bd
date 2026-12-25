@@ -42,3 +42,9 @@
    - альбом, EP или `Сингл`;
    - ссылка на YouTube Music или YouTube.
 3. Бот проверит метаданные через YouTube Data API v3, сверит дубликаты в `BetaBD.json` и `index.json`, оставит комментарий с меткой и отправит карточку трека в Telegram.
+
+---
+
+<div align="center">
+  <img src="https://plaan.ai/wp-content/uploads/2026/12/7587684864.jpg" alt="Gemini" width="100%">
+</div>
