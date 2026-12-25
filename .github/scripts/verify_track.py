@@ -341,24 +341,27 @@ def fetch_ytmusic_metadata(video_id: str) -> dict[str, Any]:
     return result
 
 
-def check_duplicate_in_betabd(artist: str, title: str, repo_root: Path) -> str | None:
-    """Check if the track already exists in BetaBD.json."""
-    db_path = repo_root / "BetaBD.json"
-    if not db_path.exists():
-        return None
-    try:
-        data = json.loads(db_path.read_text(encoding="utf-8"))
-    except Exception:
-        return None
-
+def check_duplicate_in_databases(artist: str, title: str, repo_root: Path) -> str | None:
+    """Check if the track already exists in BetaBD.json or index.json."""
     target_norm = f"{normalize(artist)}|{normalize(title)}"
-    for key, entry in data.items():
-        if not isinstance(entry, dict):
+    for filename, label in (("BetaBD.json", "Beta-DB"), ("index.json", "index.json")):
+        db_path = repo_root / filename
+        if not db_path.exists():
             continue
-        e_artist = entry.get("artist", "")
-        e_title = entry.get("title", "")
-        if f"{normalize(e_artist)}|{normalize(e_title)}" == target_norm:
-            return f"{e_artist} — {e_title} (id: {entry.get('id', key)})"
+        try:
+            data = json.loads(db_path.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(data, dict):
+            continue
+        for key, entry in data.items():
+            if not isinstance(entry, dict):
+                continue
+            e_artist = entry.get("artist", "")
+            e_title = entry.get("title", "")
+            if f"{normalize(e_artist)}|{normalize(e_title)}" == target_norm:
+                ref = entry.get("id") or entry.get("yandex_id") or key
+                return f"{label}: {e_artist} — {e_title} (id: {ref})"
     return None
 
 
@@ -448,7 +451,7 @@ def build_report(
         overall = "Ссылка недействительна или трек не найден"
     elif duplicate:
         label = "track-already-in-db"
-        overall = "Трек уже есть в BetaBD.json"
+        overall = f"Трек уже есть ({duplicate})"
     elif title_status == "exact" and artist_status in {"exact", "close"} and release_status in {"exact", "unknown"}:
         label = "track-verified"
         overall = "Все ключевые поля подтверждены"
@@ -706,7 +709,7 @@ def main() -> int:
         yt_data = {"used": False, "error": None, "found": False}
         ytm = {"found": False, "error": None, "artists": []}
 
-    duplicate = check_duplicate_in_betabd(form["artist"], form["title"], repo_root)
+    duplicate = check_duplicate_in_databases(form["artist"], form["title"], repo_root)
     report = build_report(form, video_id, yt_data, ytm, duplicate)
 
     tg_text = format_telegram_html(issue, form, report)
