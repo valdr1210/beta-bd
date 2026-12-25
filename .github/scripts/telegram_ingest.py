@@ -238,7 +238,7 @@ def search_youtube_video_id(artist: str, title: str, api_key: str) -> str | None
                     return vid
         return (items[0].get("id") or {}).get("videoId")
     except Exception as exc:
-        print(f"WARNING: YouTube search failed: {exc}", file=sys.stderr)
+        print(f"WARNING: YouTube search failed: {vt.safe_error_label(exc)}", file=sys.stderr)
         return None
 
 
@@ -345,10 +345,17 @@ def download_tg_file(token: str, file_id: str, dest: Path) -> None:
         stream=True,
     )
     r_dl.raise_for_status()
+    total_bytes = 0
     with dest.open("wb") as out:
         for chunk in r_dl.iter_content(chunk_size=65536):
-            if chunk:
-                out.write(chunk)
+            if not chunk:
+                continue
+            total_bytes += len(chunk)
+            if total_bytes > MAX_FILE_BYTES:
+                out.close()
+                dest.unlink(missing_ok=True)
+                raise ValueError("File exceeds 20 MB limit")
+            out.write(chunk)
 
 
 def main() -> int:
@@ -422,7 +429,7 @@ def main() -> int:
             try:
                 download_tg_file(token, att["file_id"], tmp_mp3)
             except Exception as exc:
-                tg_reply(token, allowed_chat, msg_id, f"❌ Не удалось скачать файл: {html.escape(str(exc)[:120])}")
+                tg_reply(token, allowed_chat, msg_id, f"❌ Не удалось скачать файл ({html.escape(vt.safe_error_label(exc))}).")
                 continue
 
             id3 = read_id3_tags(tmp_mp3)
