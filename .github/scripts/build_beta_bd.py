@@ -74,7 +74,9 @@ def build_index(records: List[dict], tracks_dir: Path, base_url: str) -> Dict[st
             continue
 
         duration_sec = rec.get("duration_sec")
-        track_path = tracks_dir / file_id
+        track_path = (tracks_dir / file_id).resolve()
+        if not track_path.is_relative_to(tracks_dir.resolve()):
+            continue
         if track_path.is_file():
             probed = probe_duration(track_path)
             if probed is not None:
