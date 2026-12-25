@@ -293,5 +293,13 @@
     "title": "Родная улица",
     "duration_sec": 232.0,
     "album": "Матовый"
+  },
+  {
+    "file": "4k-kachestvo",
+    "old_file": "CHEDRDILLER - 4K-Качество.mp3",
+    "artist": "4К",
+    "title": "Качество",
+    "duration_sec": 209.9,
+    "album": "Матовый"
   }
 ]

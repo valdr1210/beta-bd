@@ -293,5 +293,13 @@
     "duration_sec": 232.0,
     "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/4k-rodnaya-ulitsa",
     "album": "Матовый"
+  },
+  "4к|качество": {
+    "id": "4k-kachestvo",
+    "artist": "4К",
+    "title": "Качество",
+    "duration_sec": 209.9,
+    "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/4k-kachestvo",
+    "album": "Матовый"
   }
 }
