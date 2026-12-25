@@ -539,7 +539,6 @@ def main() -> int:
                 "artist": artist,
                 "title": title,
                 "duration_sec": round(float(duration_sec), 1),
-                "removed": True,
             }
             if album:
                 entry["album"] = album
