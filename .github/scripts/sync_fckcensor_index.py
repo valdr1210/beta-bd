@@ -7,12 +7,14 @@ Only resolves metadata via yandex-music for new track IDs not yet in index.json.
 
 from __future__ import annotations
 
+import html
 import json
 import os
 import re
 import sys
 from pathlib import Path
 from typing import Dict, List, Set, Tuple
+from urllib.parse import urlparse
 
 import requests
 
@@ -22,7 +24,22 @@ LIST_URL = os.environ.get(
     "FCKCENSOR_LIST_URL",
     "https://raw.githubusercontent.com/Hazzz895/FckCensorData/main/list.json",
 )
+ALLOWED_UPSTREAM_HOSTS = {"raw.githubusercontent.com"}
+ALLOWED_UPSTREAM_PREFIX = "/Hazzz895/FckCensorData/"
 CHUNK_SIZE = 50
+
+
+def is_allowed_audio_url(url: str) -> bool:
+    try:
+        parsed = urlparse(url.strip())
+    except Exception:
+        return False
+    if parsed.scheme != "https":
+        return False
+    host = (parsed.hostname or "").lower()
+    if host not in ALLOWED_UPSTREAM_HOSTS:
+        return False
+    return parsed.path.startswith(ALLOWED_UPSTREAM_PREFIX)
 
 
 def normalize_text(value: str) -> str:
@@ -51,11 +68,18 @@ def fetch_source_list(url: str) -> Dict[str, str]:
         raise ValueError("Unexpected list.json format: missing 'tracks' object")
 
     cleaned: Dict[str, str] = {}
+    skipped_invalid = 0
     for k, v in tracks.items():
         tid = str(k).strip()
         audio_url = str(v).strip()
-        if tid and audio_url and tid not in cleaned:
-            cleaned[tid] = audio_url
+        if not tid or not audio_url or tid in cleaned:
+            continue
+        if not is_allowed_audio_url(audio_url):
+            skipped_invalid += 1
+            continue
+        cleaned[tid] = audio_url
+    if skipped_invalid:
+        print(f"WARNING: Skipped {skipped_invalid} upstream URL(s) failing domain/scheme check.", file=sys.stderr)
     return cleaned
 
 
@@ -209,7 +233,8 @@ def main() -> int:
                 f"Всего в индексе: <b>{len(index)}</b>"
             )
             if overlap_with_betabd:
-                msg += f"\n\nℹ️ Уже были в Beta-DB ({len(overlap_with_betabd)}): " + ", ".join(overlap_with_betabd[:5])
+                safe_overlap = ", ".join(html.escape(x) for x in overlap_with_betabd[:5])
+                msg += f"\n\nℹ️ Уже были в Beta-DB ({len(overlap_with_betabd)}): {safe_overlap}"
             notify_telegram(msg)
     else:
         print("No changes to index.json.")
