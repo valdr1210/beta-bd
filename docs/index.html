@@ -282,8 +282,12 @@
 
         form.reset();
         if (window.turnstile) window.turnstile.reset();
-        const link = data.issue_url
-          ? ` <a href="${escapeHtml(data.issue_url)}" target="_blank" rel="noopener">Issue #${escapeHtml(data.issue_number)}</a>.`
+        const safeIssueUrl = typeof data.issue_url === "string" &&
+          data.issue_url.startsWith("https://github.com/valdr1210/beta-bd/issues/")
+          ? data.issue_url
+          : "";
+        const link = safeIssueUrl
+          ? ` <a href="${escapeHtml(safeIssueUrl)}" target="_blank" rel="noopener">Issue #${escapeHtml(data.issue_number)}</a>.`
           : "";
         showStatus(`Заявка отправлена.${link}`);
       } catch {
