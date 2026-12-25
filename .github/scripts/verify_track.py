@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import difflib
 import html
+import io
 import json
 import os
 import re
@@ -531,6 +532,28 @@ def format_github_comment(form: dict[str, str], report: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def crop_cover_square(photo_url: str) -> bytes | None:
+    """Download a thumbnail and center-crop it to a 1:1 square JPEG."""
+    try:
+        from PIL import Image
+
+        resp = requests.get(photo_url, timeout=15)
+        resp.raise_for_status()
+        img = Image.open(io.BytesIO(resp.content)).convert("RGB")
+        w, h = img.size
+        if w != h:
+            side = min(w, h)
+            left = (w - side) // 2
+            top = (h - side) // 2
+            img = img.crop((left, top, left + side, top + side))
+        buf = io.BytesIO()
+        img.save(buf, format="JPEG", quality=90)
+        return buf.getvalue()
+    except Exception as exc:
+        print(f"WARNING: Failed to crop cover image: {exc}", file=sys.stderr)
+        return None
+
+
 def send_telegram(
     token: str,
     chat_id: str,
@@ -552,6 +575,26 @@ def send_telegram(
     reply_markup = {"inline_keyboard": [buttons]} if buttons else None
 
     if photo_url:
+        cropped = crop_cover_square(photo_url)
+        if cropped:
+            form_data: dict[str, str] = {
+                "chat_id": chat_id,
+                "caption": text,
+                "parse_mode": "HTML",
+            }
+            if reply_markup:
+                form_data["reply_markup"] = json.dumps(reply_markup)
+            r_photo = requests.post(
+                f"https://api.telegram.org/bot{token}/sendPhoto",
+                data=form_data,
+                files={"photo": ("cover.jpg", cropped, "image/jpeg")},
+                timeout=20,
+            )
+            if r_photo.ok:
+                print("Telegram cropped 1:1 photo notification sent successfully.")
+                return True
+            print(f"WARNING: sendPhoto (cropped) failed ({r_photo.status_code}): {r_photo.text}", file=sys.stderr)
+
         photo_payload: dict[str, Any] = {
             "chat_id": chat_id,
             "photo": photo_url,
