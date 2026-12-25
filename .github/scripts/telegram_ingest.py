@@ -520,14 +520,20 @@ def main() -> int:
             year = id3["year"]
             video_id = caption["video_id"]
 
-            # If user supplied a YouTube Music URL, fetch metadata even without ID3 tags
+            # If user supplied a YouTube Music URL, prefer its official title/artist/album
+            # unless the user manually typed 'Автор - Название' in the caption
             yt_data: dict[str, Any] = {"found": False}
             if video_id and yt_api_key:
                 yt_data = vt.fetch_youtube_data_api(video_id, yt_api_key)
                 if yt_data.get("found"):
-                    artist = artist or (", ".join(yt_data.get("artists") or []) or yt_data.get("artist_guess"))
-                    title = title or yt_data.get("title")
-                    album = album or yt_data.get("album_name")
+                    yt_artist = ", ".join(yt_data.get("artists") or []) or yt_data.get("artist_guess")
+                    yt_title = yt_data.get("title")
+                    if not caption["artist"] and yt_artist:
+                        artist = yt_artist
+                    if not caption["title"] and yt_title:
+                        title = yt_title
+                    if not caption["album"] and yt_data.get("album_name"):
+                        album = yt_data.get("album_name")
                     if not year and yt_data.get("release_date"):
                         year = int(yt_data["release_date"][:4])
                     elif not year and yt_data.get("published_at"):
