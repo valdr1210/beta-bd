@@ -36,7 +36,7 @@ ROOT = SCRIPT_DIR.parents[1]
 STATE_FILE = ROOT / ".github" / "state" / "tg_offset.txt"
 TRACKS_DIR = ROOT / "tracks"
 TRACKS_MAP_PATH = ROOT / "tracks_map.json"
-BUILD_SCRIPT = ROOT / "build_beta_bd.py"
+BUILD_SCRIPT = SCRIPT_DIR / "build_beta_bd.py"
 MAX_FILE_BYTES = 20 * 1024 * 1024  # Telegram Bot API getFile limit
 
 TRANSLIT_MAP = {
