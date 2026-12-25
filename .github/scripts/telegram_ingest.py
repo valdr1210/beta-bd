@@ -85,21 +85,55 @@ def save_offset(offset: int) -> None:
     STATE_FILE.write_text(f"{offset}\n", encoding="utf-8")
 
 
-def parse_caption(caption: str) -> dict[str, str | None]:
+def load_index_keys(path: Path) -> set[str]:
+    if not path.exists():
+        return set()
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return set()
+    if not isinstance(data, dict):
+        return set()
+    keys: set[str] = set()
+    for entry in data.values():
+        if isinstance(entry, dict):
+            a = entry.get("artist", "")
+            t = entry.get("title", "")
+            if a and t:
+                keys.add(normalize_key(a, t))
+    return keys
+
+
+def make_unique_slug(base_slug: str, existing_slugs: set[str]) -> str:
+    if base_slug not in existing_slugs:
+        return base_slug
+    i = 2
+    while f"{base_slug}-{i}" in existing_slugs:
+        i += 1
+    return f"{base_slug}-{i}"
+
+
+def parse_caption(caption: str) -> dict[str, Any]:
     """Parse manual caption:
+    - Optional '!force' flag to overwrite an existing Beta-DB / index.json entry
     - YouTube / YouTube Music URL anywhere in caption
     - 'Автор - Название | Альбом'
     - 'Автор - Название'
     """
-    result: dict[str, str | None] = {
+    result: dict[str, Any] = {
         "video_id": None,
         "artist": None,
         "title": None,
         "album": None,
+        "force": False,
     }
     text = (caption or "").strip()
     if not text:
         return result
+
+    if re.search(r"(?i)!force\b", text):
+        result["force"] = True
+        text = re.sub(r"(?i)!force\b", "", text).strip()
 
     url_match = re.search(r"https?://\S+", text)
     if url_match:
@@ -343,6 +377,8 @@ def main() -> int:
     records: list[dict[str, Any]] = []
     if TRACKS_MAP_PATH.exists():
         records = json.loads(TRACKS_MAP_PATH.read_text(encoding="utf-8"))
+    index_keys = load_index_keys(ROOT / "index.json")
+    existing_slugs = {str(rec.get("file", "")).strip() for rec in records if rec.get("file")}
 
     max_update_id = offset - 1
     added_any = False
@@ -449,7 +485,51 @@ def main() -> int:
                 or 0.0
             )
 
-            slug = slugify(artist, title)
+            target_key = normalize_key(artist, title)
+            force = bool(caption.get("force"))
+
+            # Cross-database duplicate check against index.json (FckCensorData)
+            if not force and target_key in index_keys:
+                tg_reply(
+                    token,
+                    allowed_chat,
+                    msg_id,
+                    f"ℹ️ <b>Пропущено — уже есть в index.json (FckCensorData)</b>\n"
+                    f"<b>Трек:</b> {html.escape(title)}\n"
+                    f"<b>Автор:</b> {html.escape(artist)}\n"
+                    f"Если нужно всё равно добавить в Beta-DB, отправь с подписью <code>!force</code>.",
+                    video_id=video_id,
+                )
+                continue
+
+            # Duplicate check against Beta-DB (tracks_map.json / BetaBD.json)
+            existing_idx = None
+            for idx, existing in enumerate(records):
+                if normalize_key(existing.get("artist", ""), existing.get("title", "")) == target_key:
+                    existing_idx = idx
+                    break
+
+            if existing_idx is not None and not force:
+                existing_slug = records[existing_idx].get("file", "")
+                tg_reply(
+                    token,
+                    allowed_chat,
+                    msg_id,
+                    f"ℹ️ <b>Пропущено — уже есть в Beta-DB</b>\n"
+                    f"<b>Трек:</b> {html.escape(title)}\n"
+                    f"<b>Автор:</b> {html.escape(artist)}\n"
+                    f"<b>Файл:</b> <code>tracks/{html.escape(str(existing_slug))}</code>\n"
+                    f"Если нужно заменить файл, отправь с подписью <code>!force</code>.",
+                    video_id=video_id,
+                )
+                continue
+
+            if existing_idx is not None:
+                slug = str(records[existing_idx].get("file") or slugify(artist, title))
+            else:
+                slug = make_unique_slug(slugify(artist, title), existing_slugs)
+                existing_slugs.add(slug)
+
             dest_path = TRACKS_DIR / slug
             dest_path.write_bytes(tmp_mp3.read_bytes())
 
@@ -468,15 +548,10 @@ def main() -> int:
             if year:
                 entry["year"] = int(year)
 
-            # Update existing record with same normalized key or append
-            target_key = normalize_key(artist, title)
-            replaced = False
-            for idx, existing in enumerate(records):
-                if normalize_key(existing.get("artist", ""), existing.get("title", "")) == target_key:
-                    records[idx] = entry
-                    replaced = True
-                    break
-            if not replaced:
+            replaced = existing_idx is not None
+            if replaced:
+                records[existing_idx] = entry
+            else:
                 records.append(entry)
 
             added_any = True
