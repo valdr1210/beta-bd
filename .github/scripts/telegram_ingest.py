@@ -301,6 +301,50 @@ def tg_reply(token: str, chat_id: str, reply_to: int, text: str, photo_url: str 
     requests.post(f"https://api.telegram.org/bot{token}/sendMessage", json=payload, timeout=15)
 
 
+SUPPORTED_AUDIO_EXTS = {".mp3", ".m4a", ".aac", ".flac", ".ogg", ".opus", ".wav", ".wma", ".webm"}
+
+
+def is_already_mp3(filename: str, mime_type: str) -> bool:
+    ext = Path(filename or "").suffix.lower()
+    mime = (mime_type or "").lower()
+    if ext == ".mp3":
+        return True
+    if not ext and mime in {"audio/mpeg", "audio/mp3"}:
+        return True
+    return False
+
+
+def convert_to_mp3(src: Path, dst: Path) -> bool:
+    """Convert any audio file to 192 kbps MP3 via ffmpeg."""
+    try:
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-y",
+                "-v",
+                "error",
+                "-i",
+                str(src),
+                "-vn",
+                "-ar",
+                "44100",
+                "-ac",
+                "2",
+                "-codec:a",
+                "libmp3lame",
+                "-b:a",
+                "192k",
+                str(dst),
+            ],
+            check=True,
+            timeout=120,
+        )
+        return dst.exists() and dst.stat().st_size > 0
+    except Exception as exc:
+        print(f"ERROR: ffmpeg conversion failed: {type(exc).__name__}", file=sys.stderr)
+        return False
+
+
 def extract_mp3_attachment(msg: dict[str, Any]) -> dict[str, Any] | None:
     if isinstance(msg.get("audio"), dict):
         a = msg["audio"]
@@ -308,6 +352,7 @@ def extract_mp3_attachment(msg: dict[str, Any]) -> dict[str, Any] | None:
             "file_id": a.get("file_id"),
             "file_size": a.get("file_size") or 0,
             "file_name": a.get("file_name") or "",
+            "mime_type": a.get("mime_type") or "",
             "performer": (a.get("performer") or "").strip() or None,
             "title": (a.get("title") or "").strip() or None,
             "duration": float(a["duration"]) if a.get("duration") else None,
@@ -316,11 +361,13 @@ def extract_mp3_attachment(msg: dict[str, Any]) -> dict[str, Any] | None:
         d = msg["document"]
         fname = d.get("file_name") or ""
         mime = (d.get("mime_type") or "").lower()
-        if fname.lower().endswith(".mp3") or mime in {"audio/mpeg", "audio/mp3"}:
+        ext = Path(fname).suffix.lower()
+        if ext in SUPPORTED_AUDIO_EXTS or mime.startswith("audio/"):
             return {
                 "file_id": d.get("file_id"),
                 "file_size": d.get("file_size") or 0,
                 "file_name": fname,
+                "mime_type": mime,
                 "performer": None,
                 "title": None,
                 "duration": None,
@@ -425,14 +472,26 @@ def main() -> int:
         fn_artist, fn_title = parse_filename(att["file_name"])
 
         with tempfile.TemporaryDirectory() as td:
-            tmp_mp3 = Path(td) / "upload.mp3"
+            src_ext = Path(att["file_name"]).suffix.lower()
+            if src_ext not in SUPPORTED_AUDIO_EXTS:
+                src_ext = ".audio"
+            tmp_src = Path(td) / f"upload{src_ext}"
+            tmp_mp3 = Path(td) / "output.mp3"
             try:
-                download_tg_file(token, att["file_id"], tmp_mp3)
+                download_tg_file(token, att["file_id"], tmp_src)
             except Exception as exc:
                 tg_reply(token, allowed_chat, msg_id, f"❌ Не удалось скачать файл ({html.escape(vt.safe_error_label(exc))}).")
                 continue
 
-            id3 = read_id3_tags(tmp_mp3)
+            id3 = read_id3_tags(tmp_src)
+
+            if is_already_mp3(att["file_name"], att.get("mime_type", "")):
+                final_audio = tmp_src
+            else:
+                if not convert_to_mp3(tmp_src, tmp_mp3):
+                    tg_reply(token, allowed_chat, msg_id, "❌ Не удалось конвертировать файл в MP3.")
+                    continue
+                final_audio = tmp_mp3
 
             artist = caption["artist"] or att["performer"] or id3["artist"] or fn_artist
             title = caption["title"] or att["title"] or id3["title"] or fn_title
@@ -485,7 +544,7 @@ def main() -> int:
                 cover_url = f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg"
 
             duration_sec = (
-                probe_duration_ffprobe(tmp_mp3)
+                probe_duration_ffprobe(final_audio)
                 or id3["duration_sec"]
                 or att["duration"]
                 or yt_data.get("duration_sec")
@@ -538,7 +597,7 @@ def main() -> int:
                 existing_slugs.add(slug)
 
             dest_path = TRACKS_DIR / slug
-            dest_path.write_bytes(tmp_mp3.read_bytes())
+            dest_path.write_bytes(final_audio.read_bytes())
 
             entry: dict[str, Any] = {
                 "file": slug,
