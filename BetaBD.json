@@ -285,5 +285,13 @@
     "duration_sec": 220.5,
     "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/4k-4-k-228",
     "album": "Матовый"
+  },
+  "4к|родная улица": {
+    "id": "4k-rodnaya-ulitsa",
+    "artist": "4К",
+    "title": "Родная улица",
+    "duration_sec": 232.0,
+    "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/4k-rodnaya-ulitsa",
+    "album": "Матовый"
   }
 }
