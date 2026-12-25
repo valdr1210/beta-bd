@@ -301,5 +301,13 @@
     "title": "Качество",
     "duration_sec": 209.9,
     "album": "Матовый"
+  },
+  {
+    "file": "4k-delaem-dela",
+    "old_file": "4к - Делаем дела.mp3",
+    "artist": "4К",
+    "title": "Делаем дела",
+    "duration_sec": 170.7,
+    "album": "Матовый"
   }
 ]

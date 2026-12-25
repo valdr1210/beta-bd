@@ -301,5 +301,13 @@
     "duration_sec": 209.9,
     "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/4k-kachestvo",
     "album": "Матовый"
+  },
+  "4к|делаем дела": {
+    "id": "4k-delaem-dela",
+    "artist": "4К",
+    "title": "Делаем дела",
+    "duration_sec": 170.7,
+    "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/4k-delaem-dela",
+    "album": "Матовый"
   }
 }
