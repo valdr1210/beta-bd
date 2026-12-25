@@ -542,10 +542,6 @@ def main() -> int:
             }
             if album:
                 entry["album"] = album
-            if cover_url:
-                entry["cover_url"] = cover_url
-            if year:
-                entry["year"] = int(year)
 
             replaced = existing_idx is not None
             if replaced:
