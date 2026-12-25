@@ -13,7 +13,6 @@ body:
     attributes:
       label: Название трека
       description: Точное название трека (как в YouTube Music)
-      placeholder: например, Метро
     validations:
       required: true
 
@@ -22,7 +21,6 @@ body:
     attributes:
       label: Автор
       description: Имя исполнителя (основной автор или через запятую)
-      placeholder: например, measora
     validations:
       required: true
 
@@ -31,7 +29,6 @@ body:
     attributes:
       label: Альбом / Сингл / EP
       description: Напишите название альбома или EP. Если это сингл — просто напишите «Сингл»
-      placeholder: например, DARK ERA или Сингл
     validations:
       required: true
 
