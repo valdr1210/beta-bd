@@ -317,5 +317,13 @@
     "title": "Кругом тонирован",
     "duration_sec": 235.1,
     "album": "Berezovskiy"
+  },
+  {
+    "file": "ak-47-olya-lukina",
+    "old_file": "АК-47 - Оля Лукина.mp3",
+    "artist": "АК-47",
+    "title": "Оля Лукина",
+    "duration_sec": 199.4,
+    "album": "Мегаpolice"
   }
 ]

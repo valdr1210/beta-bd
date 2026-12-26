@@ -317,5 +317,13 @@
     "duration_sec": 235.1,
     "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/ak-47-krugom-tonirovan",
     "album": "Berezovskiy"
+  },
+  "ак 47|оля лукина": {
+    "id": "ak-47-olya-lukina",
+    "artist": "АК-47",
+    "title": "Оля Лукина",
+    "duration_sec": 199.4,
+    "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/ak-47-olya-lukina",
+    "album": "Мегаpolice"
   }
 }
