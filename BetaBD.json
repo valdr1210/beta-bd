@@ -325,5 +325,13 @@
     "duration_sec": 199.4,
     "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/ak-47-olya-lukina",
     "album": "Мегаpolice"
+  },
+  "ak 47|але это пакистан": {
+    "id": "ak-47-ale-eto-pakistan",
+    "artist": "AK-47",
+    "title": "Але, это Пакистан",
+    "duration_sec": 199.1,
+    "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/ak-47-ale-eto-pakistan",
+    "album": "Berezovskiy"
   }
 }

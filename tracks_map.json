@@ -325,5 +325,13 @@
     "title": "Оля Лукина",
     "duration_sec": 199.4,
     "album": "Мегаpolice"
+  },
+  {
+    "file": "ak-47-ale-eto-pakistan",
+    "old_file": "АК-47 - Але, это Пакистан.mp3",
+    "artist": "AK-47",
+    "title": "Але, это Пакистан",
+    "duration_sec": 199.1,
+    "album": "Berezovskiy"
   }
 ]
