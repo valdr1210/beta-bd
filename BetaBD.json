@@ -309,5 +309,13 @@
     "duration_sec": 170.7,
     "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/4k-delaem-dela",
     "album": "Матовый"
+  },
+  "ak 47|кругом тонирован": {
+    "id": "ak-47-krugom-tonirovan",
+    "artist": "AK-47",
+    "title": "Кругом тонирован",
+    "duration_sec": 235.1,
+    "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/ak-47-krugom-tonirovan",
+    "album": "Berezovskiy"
   }
 }

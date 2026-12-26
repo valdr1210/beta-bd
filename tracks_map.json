@@ -309,5 +309,13 @@
     "title": "Делаем дела",
     "duration_sec": 170.7,
     "album": "Матовый"
+  },
+  {
+    "file": "ak-47-krugom-tonirovan",
+    "old_file": "ÀÊ-47 - Кругом Тонирован.mp3",
+    "artist": "AK-47",
+    "title": "Кругом тонирован",
+    "duration_sec": 235.1,
+    "album": "Berezovskiy"
   }
 ]
