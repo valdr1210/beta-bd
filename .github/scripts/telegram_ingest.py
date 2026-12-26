@@ -63,6 +63,20 @@ def slugify(artist: str, title: str) -> str:
     return slug[:90] or "track"
 
 
+def fix_mojibake(value: str | None) -> str | None:
+    """Fix classic CP1251-read-as-Latin-1 ID3 mojibake (e.g. 'ÀÊ-47' -> 'АК-47')."""
+    if not value:
+        return value
+    if re.search(r"[\u00c0-\u00ff]", value) and not re.search(r"[\u0400-\u04ff]", value):
+        try:
+            decoded = value.encode("latin-1").decode("cp1251")
+            if re.search(r"[\u0400-\u04ff]", decoded):
+                return decoded.strip()
+        except Exception:
+            pass
+    return value
+
+
 def normalize_key(artist: str, title: str) -> str:
     def _n(value: str) -> str:
         t = str(value or "").lower().strip()
@@ -520,24 +534,27 @@ def main() -> int:
             year = id3["year"]
             video_id = caption["video_id"]
 
-            # If user supplied a YouTube Music URL, prefer its official title/artist/album
-            # unless the user manually typed 'Автор - Название' in the caption
+            # If user supplied a YouTube Music URL, it has MAXIMUM priority for artist/title/album
             yt_data: dict[str, Any] = {"found": False}
             if video_id and yt_api_key:
                 yt_data = vt.fetch_youtube_data_api(video_id, yt_api_key)
                 if yt_data.get("found"):
                     yt_artist = ", ".join(yt_data.get("artists") or []) or yt_data.get("artist_guess")
                     yt_title = yt_data.get("title")
-                    if not caption["artist"] and yt_artist:
+                    if yt_artist:
                         artist = yt_artist
-                    if not caption["title"] and yt_title:
+                    if yt_title:
                         title = yt_title
-                    if not caption["album"] and yt_data.get("album_name"):
+                    if yt_data.get("album_name"):
                         album = yt_data.get("album_name")
                     if not year and yt_data.get("release_date"):
                         year = int(yt_data["release_date"][:4])
                     elif not year and yt_data.get("published_at"):
                         year = int(yt_data["published_at"][:4])
+
+            artist = fix_mojibake(artist)
+            title = fix_mojibake(title)
+            album = fix_mojibake(album)
 
             if not artist or not title:
                 tg_reply(
