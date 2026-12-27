@@ -600,13 +600,26 @@ def send_telegram(
         print("WARNING: TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is not set; skipping Telegram notification.")
         return False
 
-    buttons: list[dict[str, str]] = []
+    keyboard: list[list[dict[str, Any]]] = []
+    row1: list[dict[str, Any]] = []
     if issue_url:
-        buttons.append({"text": "📋 Открыть Issue", "url": issue_url})
+        row1.append({"text": "Открыть Issue", "url": issue_url})
     if video_id:
-        buttons.append({"text": "▶️ YouTube Music", "url": f"https://music.youtube.com/watch?v={video_id}"})
+        ytm_url = f"https://music.youtube.com/watch?v={video_id}"
+        row1.append({"text": "▶️ YouTube Music", "url": ytm_url})
+    if row1:
+        keyboard.append(row1)
+    if video_id:
+        keyboard.append(
+            [
+                {
+                    "text": "📋 Скопировать ссылку",
+                    "copy_text": {"text": f"https://music.youtube.com/watch?v={video_id}"},
+                }
+            ]
+        )
 
-    reply_markup = {"inline_keyboard": [buttons]} if buttons else None
+    reply_markup = {"inline_keyboard": keyboard} if keyboard else None
 
     if photo_url:
         cropped = crop_cover_square(photo_url)
