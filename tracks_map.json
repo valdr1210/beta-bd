@@ -341,5 +341,13 @@
     "title": "Моё промо",
     "duration_sec": 233.2,
     "album": "МегаPolice"
+  },
+  {
+    "file": "pharaoh-boulevard-depo-5-minut-nazad",
+    "old_file": "PHARAOH - 5 Минут Назад.mp3",
+    "artist": "PHARAOH, Boulevard Depo",
+    "title": "5 минут назад",
+    "duration_sec": 221.8,
+    "album": "Плакшери"
   }
 ]
