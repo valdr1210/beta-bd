@@ -420,7 +420,86 @@ def download_tg_file(token: str, file_id: str, dest: Path) -> None:
             out.write(chunk)
 
 
+def close_matching_issues(
+    gh_token: str,
+    repo: str,
+    artist: str,
+    title: str,
+    video_id: str | None,
+    slug: str,
+) -> list[int]:
+    """Find open track-request issues matching the uploaded track and close them."""
+    if not gh_token or not repo:
+        return []
+
+    headers = {
+        "Authorization": f"Bearer {gh_token}",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+    try:
+        resp = requests.get(
+            f"https://api.github.com/repos/{repo}/issues",
+            headers=headers,
+            params={"state": "open", "labels": "track-request", "per_page": 100},
+            timeout=15,
+        )
+        if not resp.ok:
+            print(f"WARNING: Failed to list open issues: HTTP {resp.status_code}", file=sys.stderr)
+            return []
+        issues = resp.json() or []
+    except Exception as exc:
+        print(f"WARNING: Failed to list open issues: {vt.safe_error_label(exc)}", file=sys.stderr)
+        return []
+
+    target_key = normalize_key(artist, title)
+    closed: list[int] = []
+
+    for issue in issues:
+        if not isinstance(issue, dict) or issue.get("pull_request"):
+            continue
+        num = issue.get("number")
+        body = issue.get("body") or ""
+        form = vt.parse_issue_form(body)
+        issue_vid = vt.extract_video_id(form.get("url", ""))
+        issue_key = normalize_key(form.get("artist", ""), form.get("title", ""))
+
+        vid_match = bool(video_id and issue_vid and video_id == issue_vid)
+        key_match = bool(target_key != "|" and issue_key == target_key)
+        if not (vid_match or key_match):
+            continue
+
+        try:
+            requests.post(
+                f"https://api.github.com/repos/{repo}/issues/{num}/comments",
+                headers=headers,
+                json={"body": f"✅ Трек добавлен в Beta-DB (`tracks/{vt.sanitize_md(slug)}`). Заявка закрыта."},
+                timeout=15,
+            )
+            requests.post(
+                f"https://api.github.com/repos/{repo}/issues/{num}/labels",
+                headers=headers,
+                json={"labels": ["track-added"]},
+                timeout=15,
+            )
+            r_close = requests.patch(
+                f"https://api.github.com/repos/{repo}/issues/{num}",
+                headers=headers,
+                json={"state": "closed", "state_reason": "completed"},
+                timeout=15,
+            )
+            if r_close.ok:
+                closed.append(int(num))
+                print(f"Closed matching issue #{num}.")
+        except Exception as exc:
+            print(f"WARNING: Failed to close issue #{num}: {vt.safe_error_label(exc)}", file=sys.stderr)
+
+    return closed
+
+
 def main() -> int:
+    gh_token = os.environ.get("GITHUB_TOKEN", "").strip()
+    gh_repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     allowed_chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     yt_api_key = os.environ.get("YOUTUBE_API_KEY", "").strip()
@@ -660,7 +739,11 @@ def main() -> int:
                 records.append(entry)
 
             added_any = True
+            closed_issues = close_matching_issues(gh_token, gh_repo, artist, title, video_id, slug)
             action_word = "Обновлено" if replaced else "Добавлено"
+            closed_note = ""
+            if closed_issues:
+                closed_note = "\n<b>Закрыты Issue:</b> " + ", ".join(f"#{n}" for n in closed_issues)
             tg_reply(
                 token,
                 allowed_chat,
@@ -670,7 +753,8 @@ def main() -> int:
                 f"<b>Автор:</b> {html.escape(artist)}\n"
                 f"<b>Альбом / Сингл / EP:</b> {html.escape(album or 'Сингл')}\n"
                 f"<b>Длительность:</b> {vt.format_duration(int(duration_sec))}\n"
-                f"<b>Файл:</b> <code>tracks/{html.escape(slug)}</code>",
+                f"<b>Файл:</b> <code>tracks/{html.escape(slug)}</code>"
+                f"{closed_note}",
                 photo_url=cover_url,
                 video_id=video_id,
             )
