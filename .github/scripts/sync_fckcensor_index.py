@@ -60,9 +60,27 @@ def chunked(items: List[str], size: int) -> List[List[str]]:
 
 
 def fetch_source_list(url: str) -> Dict[str, str]:
-    resp = requests.get(url, timeout=30)
-    resp.raise_for_status()
-    raw = resp.json()
+    import time
+
+    last_exc: Exception | None = None
+    for attempt in range(1, 4):
+        try:
+            resp = requests.get(url, timeout=30)
+            if resp.status_code >= 500 and attempt < 3:
+                print(f"Upstream returned HTTP {resp.status_code}, retrying ({attempt}/3)...", file=sys.stderr)
+                time.sleep(5 * attempt)
+                continue
+            resp.raise_for_status()
+            raw = resp.json()
+            break
+        except Exception as exc:
+            last_exc = exc
+            if attempt < 3:
+                time.sleep(5 * attempt)
+                continue
+            raise
+    else:
+        raise last_exc or RuntimeError("Failed to fetch upstream list.json")
     tracks = raw.get("tracks") if isinstance(raw, dict) else None
     if not isinstance(tracks, dict):
         raise ValueError("Unexpected list.json format: missing 'tracks' object")
