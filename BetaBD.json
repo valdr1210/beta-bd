@@ -5,7 +5,6 @@
     "title": "Шприц",
     "duration_sec": 183.1,
     "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/alexey-vishnya-syringe",
-    "album": "Танцы на битом стекле",
     "removed": true,
     "cover_url": "https://cdn-images.dzcdn.net/images/cover/bf7cf86f6334b3f36b2b7d2a9233b1cd/0x1900-000000-80-0-0.jpg",
     "year": 1989
@@ -382,5 +381,13 @@
     "duration_sec": 263.8,
     "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/2rbina-2rista-mnogoyo",
     "album": "Fuckality"
+  },
+  "крохи прячут ножи|шалава": {
+    "id": "krohi-pryachut-nozhi-shalava",
+    "artist": "крохи прячут ножи",
+    "title": "шалава",
+    "duration_sec": 142.2,
+    "url": "https://raw.githubusercontent.com/valdr1210/beta-bd/refs/heads/main/tracks/krohi-pryachut-nozhi-shalava",
+    "album": "мерцание"
   }
 }
